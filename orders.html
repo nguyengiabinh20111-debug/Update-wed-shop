@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đơn hàng — Shop Miyano 🐬</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    :root {
+      --bg-peach: #fbe4d2;
+      --bg-peach-soft: #fff6ef;
+      --card-white: #ffffff;
+      --ink-dark: #18181b;
+      --ink-sub: #4b5563;
+      --ink-muted: #6b7280;
+      --accent-orange: #ff8a4c;
+      --accent-coral: #ff6b35;
+      --accent-amber: #ea580c;
+      --green-money: #059669;
+      --border-soft: rgba(24, 24, 27, 0.08);
+      --shadow-card: 0 10px 28px rgba(124, 66, 24, 0.1);
+      --shadow-sm: 0 4px 12px rgba(24, 24, 27, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 15% 0%, #ffd8b8 0%, rgba(255, 216, 184, 0) 45%),
+        radial-gradient(circle at 88% 12%, #ffe7d4 0%, rgba(255, 231, 212, 0) 42%),
+        var(--bg-peach);
+      color: var(--ink-dark);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      padding-bottom: 42px;
+    }
+
+    .orders-container {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 16px 14px 36px;
+    }
+
+    .top-account-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .top-pill {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 7px 13px;
+      color: var(--ink-dark);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+      box-shadow: var(--shadow-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .top-pill:active {
+      transform: scale(0.97);
+    }
+
+    .top-pill.active {
+      background: linear-gradient(135deg, #ff8a4c, #ff6b35);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 6px 16px rgba(255, 107, 53, 0.28);
+    }
+
+    .hero-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .avatar-ring {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, #ff8a4c, #60a5fa);
+      box-shadow: 0 10px 24px rgba(24, 24, 27, 0.14);
+      margin-bottom: 8px;
+    }
+
+    .avatar-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #ffffff;
+      display: block;
+    }
+
+    .shop-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 900;
+      color: #18181b;
+      letter-spacing: -0.3px;
+    }
+
+    .shop-subtitle {
+      margin: 4px 0 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: #7c2d12;
+      opacity: 0.85;
+    }
+
+    .white-card {
+      background: var(--card-white);
+      border-radius: 22px;
+      padding: 20px 16px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--border-soft);
+    }
+
+    .orders-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .orders-header h2 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      color: #111827;
+    }
+
+    .orders-header p {
+      margin: 3px 0 0;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .btn-refresh {
+      border: 1px solid #fed7aa;
+      background: #fff7ed;
+      color: #c2410c;
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-refresh:active {
+      transform: scale(0.97);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      background: #fffaf5;
+      border: 1px solid #ffedd5;
+      border-radius: 15px;
+      padding: 12px 14px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #7c2d12;
+      margin-bottom: 4px;
+    }
+
+    .stat-num {
+      font-size: 21px;
+      font-weight: 900;
+      color: #111827;
+    }
+
+    .order-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .order-card {
+      background: #ffffff;
+      border: 1px solid #eceff3;
+      border-left: 5px solid #ff8a4c;
+      border-radius: 18px;
+      padding: 15px 15px 14px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+      transition: transform 0.15s ease;
+    }
+
+    .order-card.st-completed {
+      border-left-color: #10b981;
+    }
+
+    .order-card.st-failed {
+      border-left-color: #ef4444;
+    }
+
+    .order-card.st-pending {
+      border-left-color: #f59e0b;
+    }
+
+    /* Hàng đầu: Trạng thái + Mã đơn */
+    .order-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-bottom: 11px;
+      margin-bottom: 12px;
+      border-bottom: 1px dashed #e5e7eb;
+    }
+
+    .code-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .code-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 800;
+      background: #f3f4f6;
+      color: #1f2937;
+      padding: 5px 9px;
+      border-radius: 9px;
+      word-break: break-all;
+    }
+
+    .btn-copy-code {
+      border: 1px solid #fed7aa;
+      background: #fff7ed;
+      color: #c2410c;
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .badge.pending {
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    .badge.completed {
+      background: #d1fae5;
+      color: #047857;
+    }
+
+    .badge.failed {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    /* Lưới thông tin chính: Số tiền & Số Robux */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 11px;
+    }
+
+    .metric-cell {
+      background: #f9fafb;
+      border: 1px solid #f1f5f9;
+      border-radius: 13px;
+      padding: 10px 12px;
+    }
+
+    .metric-cell.money {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+    }
+
+    .metric-cell.robux {
+      background: #fff7ed;
+      border-color: #fed7aa;
+    }
+
+    .metric-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--ink-muted);
+      margin-bottom: 3px;
+    }
+
+    .metric-val {
+      font-size: 16px;
+      font-weight: 900;
+      color: #111827;
+    }
+
+    .metric-cell.money .metric-val {
+      color: var(--green-money);
+    }
+
+    .metric-cell.robux .metric-val {
+      color: #c2410c;
+    }
+
+    /* Hàng phụ: Ngày giờ & Gói / Roblox */
+    .meta-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      font-size: 12.5px;
+      color: var(--ink-sub);
+      margin-bottom: 10px;
+    }
+
+    .meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 600;
+    }
+
+    .meta-time {
+      color: #4b5563;
+      font-weight: 700;
+    }
+
+    /* Khung nội dung / phản hồi */
+    .order-content-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #1f2937;
+      word-break: break-word;
+    }
+
+    .order-card.st-failed .order-content-box {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #991b1b;
+    }
+
+    .order-card.st-completed .order-content-box {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+      color: #14532d;
+    }
+
+    .content-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      opacity: 0.75;
+      margin-bottom: 2px;
+      display: block;
+    }
+
+    .order-proof-link {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #2563eb;
+      text-decoration: none;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      background: #fffaf5;
+      border: 1px dashed #fed7aa;
+      border-radius: 16px;
+      color: var(--ink-muted);
+    }
+
+    .empty-icon {
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+
+    .alert-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+      border-radius: 14px;
+      padding: 13px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .btn-primary-shop {
+      margin-top: 16px;
+      width: 100%;
+      border: none;
+      background: linear-gradient(135deg, #ff8a4c, #ff6b35);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 800;
+      padding: 13px 16px;
+      border-radius: 14px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 8px 20px rgba(255, 107, 53, 0.28);
+      transition: transform 0.15s ease;
+    }
+
+    .btn-primary-shop:active {
+      transform: scale(0.98);
+    }
+
+    .btn-inline-login {
+      display: inline-block;
+      margin-top: 8px;
+      background: #ea580c;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .toast-copy {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #18181b;
+      color: #ffffff;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+      z-index: 999;
+    }
+
+    .toast-copy.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <main class="orders-container">
+    <div class="top-account-bar">
+      <a href="index.html" class="top-pill">🏠 Cửa hàng</a>
+      <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+        <a href="topup.html" class="top-pill">Nạp tiền</a>
+        <a href="orders.html" class="top-pill active">Đơn hàng</a>
+        <a href="login.html" class="top-pill" id="authNavLink">Tài khoản</a>
+      </div>
+    </div>
+
+    <header class="hero-header">
+      <div class="avatar-ring">
+        <img src="avatar.jpg" alt="Shop Miyano Avatar" onerror="this.src='https://api.dicebear.com/9.x/adventurer/svg?seed=Miyano'" />
+      </div>
+      <h1 class="shop-title">Shop Miyano 🐬</h1>
+      <p class="shop-subtitle">Lịch sử giao dịch &amp; trạng thái Robux</p>
+    </header>
+
+    <section class="white-card">
+      <div class="orders-header">
+        <div>
+          <h2>Đơn hàng của bạn</h2>
+          <p>Theo dõi tiến độ xử lý từng đơn Robux</p>
+        </div>
+        <button type="button" class="btn-refresh" id="refreshOrdersBtn">↻ Tải lại</button>
+      </div>
+
+      <div class="stats-grid" id="statsGrid" style="display: none;">
+        <div class="stat-box">
+          <div class="stat-label">Tổng đơn hàng</div>
+          <div class="stat-num" id="statTotalOrders">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Đã hoàn tất</div>
+          <div class="stat-num" id="statCompletedOrders" style="color: #059669;">0</div>
+        </div>
+      </div>
+
+      <div id="ordersAlert"></div>
+      <div id="ordersListContainer" class="order-list">
+        <div class="empty-state">
+          <div class="empty-icon">⏳</div>
+          <div>Đang tải danh sách đơn hàng...</div>
+        </div>
+      </div>
+
+      <a href="index.html" class="btn-primary-shop">🛒 Đặt thêm gói Robux</a>
+    </section>
+  </main>
+
+  <div class="toast-copy" id="toastBox">Đã sao chép!</div>
+
+  <script src="config.js"></script>
+  <script src="auth.js"></script>
+  <script>
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      box.textContent = msg;
+      box.classList.add("show");
+      setTimeout(() => box.classList.remove("show"), 1700);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatDateTimeVn(isoStr) {
+      if (!isoStr) return "—";
+      const d = new Date(isoStr);
+      if (Number.isNaN(d.getTime())) return String(isoStr);
+      return d.toLocaleString("vi-VN", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric"
+      });
+    }
+
+    function getStatusMeta(statusRaw) {
+      const st = String(statusRaw || "pending").toLowerCase();
+      if (st === "completed" || st === "done" || st === "success") {
+        return { cls: "completed", cardCls: "st-completed", label: "Đã hoàn tất" };
+      }
+      if (st === "failed" || st === "cancelled" || st === "canceled" || st === "error") {
+        return { cls: "failed", cardCls: "st-failed", label: "Thất bại" };
+      }
+      if (st === "approved") {
+        return { cls: "pending", cardCls: "st-pending", label: "Đã duyệt · Đang giao" };
+      }
+      return { cls: "pending", cardCls: "st-pending", label: "Đang xử lý" };
+    }
+
+    function renderOrders(orders) {
+      const container = document.getElementById("ordersListContainer");
+      const statsGrid = document.getElementById("statsGrid");
+
+      if (!Array.isArray(orders) || orders.length === 0) {
+        statsGrid.style.display = "none";
+        container.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">📦</div>
+            <div style="font-weight: 700; color: #374151; margin-bottom: 4px;">Bạn chưa có đơn hàng nào</div>
+            <div style="font-size: 13px;">Chọn gói Robux Vô Liền hoặc 120h tại Cửa hàng để bắt đầu.</div>
+          </div>
+        `;
+        return;
+      }
+
+      const completedCount = orders.filter((o) => {
+        const st = String(o.status || "").toLowerCase();
+        return st === "completed" || st === "done" || st === "success";
+      }).length;
+
+      statsGrid.style.display = "grid";
+      document.getElementById("statTotalOrders").textContent = String(orders.length);
+      document.getElementById("statCompletedOrders").textContent = String(completedCount);
+
+      container.innerHTML = orders
+        .map((ord) => {
+          const stMeta = getStatusMeta(ord.status);
+          const providerCode = String(ord.provider_order_code || (!String(ord.order_code || "").startsWith("ERR") ? ord.order_code : "") || "").trim();
+          const code = String(providerCode || ord.order_code || "—");
+          const pkgLabel = ord.package_label || (ord.package_type === "120h" ? "Robux 120h" : "Robux Vô Liền");
+          const robloxName = ord.roblox_username || ord.username || "—";
+          const robuxAmt = Number(ord.robux_amount || 0).toLocaleString("vi-VN");
+          const priceVnd = formatVnd(ord.price_vnd || ord.price || 0);
+          const timeText = formatDateTimeVn(ord.created_at || ord.purchased_at || ord.updated_at);
+          const contentText =
+            ord.message ||
+            ord.cancel_reason ||
+            (stMeta.cls === "completed"
+              ? "Đơn hàng đã giao thành công."
+              : stMeta.cls === "failed"
+              ? "Đơn hàng không thành công."
+              : "Đang chờ hệ thống xử lý giao Robux.");
+
+          const proofHtml = ord.done_image
+            ? `<a href="${escapeHtml(ord.done_image)}" target="_blank" rel="noopener" class="order-proof-link">🖼 Xem ảnh xác nhận hoàn tất</a>`
+            : "";
+
+          return `
+            <article class="order-card ${stMeta.cardCls}">
+              <div class="order-top-row">
+                <div class="code-group">
+                  <span class="code-tag">${escapeHtml(providerCode ? "#" + providerCode : "Mã: " + code)}</span>
+                  <button type="button" class="btn-copy-code" data-copy-code="${escapeHtml(code)}">Copy</button>
+                </div>
+                <span class="badge ${stMeta.cls}">● ${stMeta.label}</span>
+              </div>
+
+              <div class="metrics-grid">
+                <div class="metric-cell money">
+                  <div class="metric-label">Số tiền</div>
+                  <div class="metric-val">${priceVnd}</div>
+                </div>
+                <div class="metric-cell robux">
+                  <div class="metric-label">Số Robux</div>
+                  <div class="metric-val">${robuxAmt} Robux</div>
+                </div>
+              </div>
+
+              <div class="meta-strip">
+                <span class="meta-item">🕒 <span class="meta-time">${escapeHtml(timeText)}</span></span>
+                <span class="meta-item">🎮 ${escapeHtml(robloxName)} · ${escapeHtml(pkgLabel)}</span>
+              </div>
+
+              <div class="order-content-box">
+                <span class="content-title">Nội dung</span>
+                <div>${escapeHtml(contentText)}</div>
+                ${proofHtml}
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      container.querySelectorAll("[data-copy-code]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const code = btn.getAttribute("data-copy-code") || "";
+          if (!code || code === "—") return;
+          try {
+            await navigator.clipboard.writeText(code);
+          } catch {
+            const tmp = document.createElement("input");
+            tmp.value = code;
+            document.body.appendChild(tmp);
+            tmp.select();
+            document.execCommand("copy");
+            document.body.removeChild(tmp);
+          }
+          showToast("Đã sao chép mã đơn: " + code);
+        });
+      });
+    }
+
+    async function loadOrders() {
+      const alertBox = document.getElementById("ordersAlert");
+      const container = document.getElementById("ordersListContainer");
+      const statsGrid = document.getElementById("statsGrid");
+      alertBox.innerHTML = "";
+
+      const hasToken = typeof getToken === "function" ? Boolean(getToken()) : true;
+      if (!hasToken) {
+        statsGrid.style.display = "none";
+        alertBox.innerHTML = `
+          <div class="alert-box">
+            Bạn chưa đăng nhập tài khoản web.
+            <div><a href="login.html" class="btn-inline-login">Đăng nhập ngay</a></div>
+          </div>
+        `;
+        container.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">🔒</div>
+            <div>Vui lòng đăng nhập để xem lịch sử đơn hàng của bạn.</div>
+          </div>
+        `;
+        return;
+      }
+
+      try {
+        const res = await apiRequest("/api/orders/my", { method: "GET" });
+        renderOrders(res.orders || []);
+      } catch (err) {
+        statsGrid.style.display = "none";
+        const errMsg = err.message || "Không tải được danh sách đơn hàng.";
+        const isAuthErr =
+          errMsg.toLowerCase().includes("401") ||
+          errMsg.toLowerCase().includes("đăng nhập") ||
+          errMsg.toLowerCase().includes("hết hạn");
+
+        alertBox.innerHTML = `
+          <div class="alert-box">
+            ${escapeHtml(errMsg)}
+            ${
+              isAuthErr
+                ? `<div><a href="login.html" class="btn-inline-login">Đăng nhập lại</a></div>`
+                : ""
+            }
+          </div>
+        `;
+        container.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">⚠️</div>
+            <div>${
+              isAuthErr
+                ? "Phiên đăng nhập chưa sẵn sàng hoặc đã hết hạn. Vui lòng đăng nhập lại để xem đơn hàng."
+                : "Chưa thể hiển thị đơn hàng lúc này. Bấm Tải lại để thử lại."
+            }</div>
+          </div>
+        `;
+      }
+    }
+
+    document.getElementById("refreshOrdersBtn").addEventListener("click", loadOrders);
+
+    (async () => {
+      const user = await syncCurrentUser().catch(() => getStoredUser());
+      if (user && user.username) {
+        document.getElementById("authNavLink").textContent = user.username;
+      }
+      await loadOrders();
+    })();
+  </script>
+</body>
+</html>
