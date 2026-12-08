@@ -486,7 +486,7 @@
 
   <script src="config.js"></script>
   <script src="auth.js"></script>
-    <script>
+  <script>
     function showToast(text) {
       const toast = document.getElementById("copyToast");
       toast.textContent = text;
@@ -514,11 +514,29 @@
       document.getElementById("authNavLink").textContent = "Tài khoản";
     }
 
+    function extractToken(res) {
+      if (!res || typeof res !== "object") return "";
+      return (
+        res.token ||
+        res.access_token ||
+        (res.data && (res.data.token || res.data.access_token)) ||
+        (res.session && res.session.token) ||
+        ""
+      );
+    }
+
+    function extractUser(res) {
+      if (!res || typeof res !== "object") return null;
+      return res.user || (res.data && res.data.user) || null;
+    }
+
     function saveAuthResult(res) {
-      if (res && res.token) {
-        setSession(res.token, res.user || null);
-      } else if (res && res.user) {
-        localStorage.setItem("rc_user", JSON.stringify(res.user));
+      const token = extractToken(res);
+      const user = extractUser(res);
+      if (token) {
+        setSession(token, user);
+      } else if (user) {
+        localStorage.setItem("rc_user", JSON.stringify(user));
       }
     }
 
@@ -570,7 +588,7 @@
           body: JSON.stringify({ username, password })
         });
         saveAuthResult(res);
-        const user = res.user || (await syncCurrentUser()) || getStoredUser();
+        const user = extractUser(res) || (await syncCurrentUser()) || getStoredUser();
         if (user) {
           showProfile(user);
         } else {
