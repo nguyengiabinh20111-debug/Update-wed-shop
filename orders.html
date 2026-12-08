@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đơn hàng — Shop Miyano 🐬</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    :root {
+      --bg-grad-start: #fde8d7;
+      --bg-grad-mid: #fae0cc;
+      --bg-grad-end: #f3e8ff;
+      --surface-glass: rgba(255, 255, 255, 0.88);
+      --surface-solid: #ffffff;
+      --surface-subtle: #faf8f6;
+      --ink-primary: #18181b;
+      --ink-secondary: #52525b;
+      --ink-muted: #71717a;
+      --accent-coral: #f97316;
+      --accent-coral-deep: #ea580c;
+      --emerald-ink: #047857;
+      --emerald-bg: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --amber-ink: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --rose-ink: #be123c;
+      --rose-bg: #fff1f2;
+      --rose-border: #fecdd3;
+      --hairline: rgba(24, 24, 27, 0.07);
+      --shadow-card: 0 18px 40px -14px rgba(120, 53, 15, 0.14), 0 2px 6px rgba(24, 24, 27, 0.04);
+      --shadow-item: 0 6px 18px -6px rgba(24, 24, 27, 0.06);
+      --shadow-cta: 0 12px 24px -8px rgba(234, 88, 12, 0.42);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(255, 184, 140, 0.48), transparent 45%),
+        radial-gradient(circle at 90% 18%, rgba(196, 181, 253, 0.34), transparent 42%),
+        linear-gradient(160deg, var(--bg-grad-start) 0%, var(--bg-grad-mid) 52%, var(--bg-grad-end) 100%);
+      color: var(--ink-primary);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding-bottom: 44px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-container { max-width: 552px; margin: 0 auto; padding: 20px 14px 36px; }
+    .top-account-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 20px; font-size: 13px; }
+    .nav-group { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+
+    .top-pill {
+      background: var(--surface-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: 0 4px 12px rgba(120, 53, 15, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      border-radius: 999px;
+      padding: 7px 13px;
+      color: var(--ink-primary);
+      text-decoration: none;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+
+    .top-pill:hover { transform: translateY(-1px); background: #ffffff; }
+    .top-pill.active {
+      background: linear-gradient(135deg, #fb923c, var(--accent-coral-deep));
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 8px 18px -6px rgba(234, 88, 12, 0.45);
+    }
+
+    .hero-header { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 20px; }
+
+    .avatar-ring {
+      position: relative;
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      padding: 3.5px;
+      background: linear-gradient(135deg, #fb923c 0%, #f472b6 50%, #60a5fa 100%);
+      box-shadow: 0 14px 28px -8px rgba(124, 45, 18, 0.25);
+      margin-bottom: 10px;
+    }
+
+    .avatar-ring img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: #fff; display: block; border: 2px solid #ffffff; }
+    .shop-title { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink-primary); }
+    .shop-subtitle { margin: 3px 0 0; font-size: 12.5px; font-weight: 600; color: var(--ink-muted); letter-spacing: 0.02em; }
+
+    .luxury-card {
+      background: var(--surface-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 24px;
+      padding: 22px 18px;
+      box-shadow: var(--shadow-card), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+    }
+
+    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--hairline); }
+    .card-head h2 { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -0.015em; color: var(--ink-primary); }
+    .card-caption { font-size: 12px; color: var(--ink-muted); margin-top: 2px; }
+
+    .refresh-pill {
+      border: 1px solid rgba(251, 146, 60, 0.35);
+      background: linear-gradient(180deg, #ffffff 0%, #fff7ed 100%);
+      color: var(--accent-coral-deep);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(234, 88, 12, 0.08);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .refresh-pill:hover { transform: translateY(-1px); box-shadow: 0 6px 14px rgba(234, 88, 12, 0.14); }
+    .refresh-pill:active { transform: scale(0.98); }
+
+    .summary-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .summary-box { background: var(--surface-solid); border: 1px solid var(--hairline); border-radius: 15px; padding: 11px 13px; box-shadow: 0 3px 10px rgba(24, 24, 27, 0.03); }
+    .summary-label { font-size: 11.5px; font-weight: 600; color: var(--ink-muted); }
+    .summary-num { margin-top: 3px; font-size: 18px; font-weight: 800; color: var(--ink-primary); }
+    .summary-num.emerald { color: var(--emerald-ink); }
+
+    .order-list { display: grid; gap: 12px; }
+
+    .order-item {
+      position: relative;
+      background: linear-gradient(180deg, #ffffff 0%, var(--surface-subtle) 100%);
+      border: 1px solid rgba(24, 24, 27, 0.07);
+      border-left: 4px solid var(--accent-coral);
+      border-radius: 17px;
+      padding: 14px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      box-shadow: var(--shadow-item);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .order-item.is-done { border-left-color: #10b981; }
+    .order-item.is-failed { border-left-color: #f43f5e; }
+    .order-item:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -8px rgba(24, 24, 27, 0.11); }
+
+    .order-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .order-code-wrap { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+
+    .order-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--ink-primary);
+      background: #f4f4f5;
+      padding: 4px 8px;
+      border-radius: 8px;
+      border: 1px solid rgba(24, 24, 27, 0.06);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .copy-id-btn {
+      border: 1px solid rgba(24, 24, 27, 0.1);
+      background: #ffffff;
+      color: var(--ink-secondary);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 7px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .copy-id-btn:hover { background: #fff7ed; color: var(--accent-coral-deep); border-color: rgba(234, 88, 12, 0.3); }
+
+    .order-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--amber-bg);
+      color: var(--amber-ink);
+      border: 1px solid var(--amber-border);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .order-status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .order-status.done { background: var(--emerald-bg); color: var(--emerald-ink); border-color: var(--emerald-border); }
+    .order-status.failed { background: var(--rose-bg); color: var(--rose-ink); border-color: var(--rose-border); }
+
+    .order-divider { height: 1px; background: var(--hairline); }
+    .order-meta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 13px; color: var(--ink-secondary); }
+    .order-detail-text { line-height: 1.4; }
+    .order-detail-text b { color: var(--ink-primary); }
+    .order-price { font-weight: 800; font-size: 14px; color: var(--emerald-ink); background: var(--emerald-bg); padding: 3px 9px; border-radius: 999px; }
+    .order-note { font-size: 12px; color: var(--ink-muted); line-height: 1.4; }
+    .order-proof-link { font-size: 12px; font-weight: 700; color: var(--accent-coral-deep); text-decoration: none; }
+    .order-proof-link:hover { text-decoration: underline; }
+
+    .skeleton-stack { display: grid; gap: 10px; }
+    .skeleton-card { height: 82px; border-radius: 16px; background: linear-gradient(90deg, #f3f4f6 25%, #e5e7eb 50%, #f3f4f6 75%); background-size: 200% 100%; animation: shimmer 1.35s infinite linear; }
+    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+    .empty-state { text-align: center; padding: 28px 14px; color: var(--ink-muted); font-size: 14px; line-height: 1.55; background: rgba(255, 255, 255, 0.65); border: 1px dashed rgba(24, 24, 27, 0.14); border-radius: 16px; }
+    .empty-icon { font-size: 26px; margin-bottom: 6px; display: block; }
+
+    .btn-luxury-primary {
+      width: 100%;
+      border: none;
+      background: linear-gradient(135deg, #fb923c 0%, #f97316 48%, #ea580c 100%);
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      padding: 13px 16px;
+      border-radius: 14px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 16px;
+      box-shadow: var(--shadow-cta);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+    }
+
+    .btn-luxury-primary:hover { transform: translateY(-1.5px); filter: brightness(1.03); box-shadow: 0 16px 28px -8px rgba(234, 88, 12, 0.48); }
+    .btn-luxury-primary:active { transform: scale(0.99); }
+
+    .toast-copy {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(8px);
+      background: rgba(24, 24, 27, 0.94);
+      color: #ffffff;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+      z-index: 999;
+    }
+
+    .toast-copy.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <main class="page-container">
+    <div class="top-account-bar">
+      <a href="index.html" class="top-pill">🏠 Cửa hàng</a>
+      <div class="nav-group">
+        <a href="topup.html" class="top-pill">Nạp tiền</a>
+        <a href="orders.html" class="top-pill active">Đơn hàng</a>
+        <a href="login.html" class="top-pill" id="authNavLink">Tài khoản</a>
+      </div>
+    </div>
+
+    <header class="hero-header">
+      <div class="avatar-ring">
+        <img src="avatar.jpg" alt="Shop Miyano Avatar" onerror="this.src='https://api.dicebear.com/9.x/adventurer/svg?seed=Miyano'" />
+      </div>
+      <h1 class="shop-title">Shop Miyano 🐬</h1>
+      <p class="shop-subtitle">Lịch sử giao dịch &amp; trạng thái Robux</p>
+    </header>
+
+    <section class="luxury-card">
+      <div class="card-head">
+        <div>
+          <h2>Đơn hàng của bạn</h2>
+          <div class="card-caption">Theo dõi tiến độ xử lý từng đơn Robux</div>
+        </div>
+        <button type="button" class="refresh-pill" id="reloadOrdersBtn">↻ Tải lại</button>
+      </div>
+
+      <div class="summary-strip" id="orderSummaryStrip" style="display: none;">
+        <div class="summary-box">
+          <div class="summary-label">Tổng đơn hàng</div>
+          <div class="summary-num" id="totalOrdersCount">0</div>
+        </div>
+        <div class="summary-box">
+          <div class="summary-label">Đã hoàn tất</div>
+          <div class="summary-num emerald" id="doneOrdersCount">0</div>
+        </div>
+      </div>
+
+      <div id="ordersAlert"></div>
+      <div id="ordersContainer">
+        <div class="skeleton-stack">
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </div>
+      </div>
+
+      <a href="index.html" class="btn-luxury-primary">🛒 Đặt thêm gói Robux</a>
+    </section>
+  </main>
+
+  <div class="toast-copy" id="copyToast">Đã sao chép mã đơn!</div>
+    <script src="config.js"></script>
+  <script src="auth.js"></script>
+  <script>
+    function showToast(text) {
+      const toast = document.getElementById("copyToast");
+      toast.textContent = text || "Đã sao chép!";
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+
+    async function copyOrderId(code) {
+      if (!code) return;
+      try {
+        await navigator.clipboard.writeText(String(code));
+      } catch {
+        const tmp = document.createElement("input");
+        tmp.value = String(code);
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand("copy");
+        document.body.removeChild(tmp);
+      }
+      showToast("Đã sao chép mã: " + code);
+    }
+
+    function classifyOrderStatus(statusRaw) {
+      const s = String(statusRaw || "").toLowerCase();
+      if (/done|completed|success|hoàn thành|thành công/.test(s)) return "done";
+      if (/failed|fail|cancel|canceled|cancelled|error|huỷ|hủy|thất bại/.test(s)) return "failed";
+      return "pending";
+    }
+
+    function formatStatusLabel(statusRaw) {
+      const s = String(statusRaw || "").trim();
+      const lower = s.toLowerCase();
+      if (!s || lower === "pending" || lower === "approved") return "Đang xử lý";
+      if (lower === "processing" || lower === "running") return "Đang làm";
+      if (lower === "completed" || lower === "success") return "Hoàn thành";
+      if (lower === "failed" || lower === "error") return "Thất bại";
+      if (lower === "cancelled" || lower === "canceled") return "Đã huỷ";
+      return s;
+    }
+
+    function updateSummary(list) {
+      const strip = document.getElementById("orderSummaryStrip");
+      const totalEl = document.getElementById("totalOrdersCount");
+      const doneEl = document.getElementById("doneOrdersCount");
+
+      if (!Array.isArray(list) || list.length === 0) {
+        strip.style.display = "none";
+        return;
+      }
+
+      const doneCount = list.filter((ord) => classifyOrderStatus(ord.status) === "done").length;
+
+      totalEl.textContent = String(list.length);
+      doneEl.textContent = String(doneCount);
+      strip.style.display = "grid";
+    }
+
+    function renderOrders(list) {
+      const container = document.getElementById("ordersContainer");
+      updateSummary(list);
+
+      if (!Array.isArray(list) || list.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <span class="empty-icon">🛍️</span>
+            Bạn chưa có đơn hàng nào. Vào <b>Cửa hàng</b> để chọn gói Robux nhé!
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `<div class="order-list">` + list.map((ord) => {
+        const idText = ord.order_code || ord.id || ord.code || "#ORD";
+        const robloxName = ord.roblox_username || ord.username || "—";
+        const robuxNum = Number(ord.robux_amount || ord.robux || 0);
+        const pkgLabel = ord.package_label || ord.package_title || "";
+        const robuxAmt = robuxNum > 0
+          ? `${robuxNum} Robux${pkgLabel ? ` • ${pkgLabel}` : ""}`
+          : (pkgLabel || "Gói Robux");
+        const rawPrice = ord.price_vnd ?? ord.price;
+        const priceVal = typeof rawPrice === "number" ? formatVnd(rawPrice) : (rawPrice || "—");
+        const statusKind = classifyOrderStatus(ord.status);
+        const statusLabel = formatStatusLabel(ord.status);
+        const noteText = String(ord.message || ord.cancel_reason || "").trim();
+        const proofUrl = String(ord.done_image || "").trim();
+
+        return `
+          <article class="order-item ${statusKind === "done" ? "is-done" : statusKind === "failed" ? "is-failed" : ""}">
+            <div class="order-top">
+              <div class="order-code-wrap">
+                <span class="order-code">Mã đơn: ${idText}</span>
+                <button type="button" class="copy-id-btn" data-copy-id="${String(idText).replace(/"/g, "&quot;")}">Copy</button>
+              </div>
+              <span class="order-status ${statusKind === "done" ? "done" : statusKind === "failed" ? "failed" : ""}">${statusLabel}</span>
+            </div>
+            <div class="order-divider"></div>
+            <div class="order-meta">
+              <span class="order-detail-text">Roblox: <b>${robloxName}</b> • ${robuxAmt}</span>
+              <span class="order-price">${priceVal}</span>
+            </div>
+            ${noteText ? `<div class="order-note">${noteText}</div>` : ""}
+            ${proofUrl ? `<a class="order-proof-link" href="${proofUrl.replace(/"/g, "&quot;")}" target="_blank" rel="noopener">🖼️ Xem ảnh hoàn tất đơn</a>` : ""}
+          </article>
+        `;
+      }).join("") + `</div>`;
+
+      container.querySelectorAll("[data-copy-id]").forEach((btn) => {
+        btn.addEventListener("click", () => copyOrderId(btn.getAttribute("data-copy-id")));
+      });
+    }
+
+    async function loadOrders() {
+      const alertBox = document.getElementById("ordersAlert");
+      const container = document.getElementById("ordersContainer");
+      alertBox.innerHTML = "";
+      document.getElementById("orderSummaryStrip").style.display = "none";
+      container.innerHTML = `
+        <div class="skeleton-stack">
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </div>
+      `;
+
+      try {
+        const user = await syncCurrentUser();
+        if (user) {
+          document.getElementById("authNavLink").textContent = user.username;
+        }
+      } catch {}
+
+      try {
+        const res = await apiRequest("/api/orders/my");
+        const orders = Array.isArray(res) ? res : (res.orders || res.data || []);
+        renderOrders(orders);
+      } catch (err) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <span class="empty-icon">📦</span>
+            Chưa có đơn hàng để hiển thị.
+          </div>
+        `;
+        alertBox.innerHTML = `<div class="alert alert-error" style="margin-bottom:12px;">${err.message || "Không thể tải danh sách đơn hàng."}</div>`;
+      }
+    }
+
+    document.getElementById("reloadOrdersBtn").addEventListener("click", loadOrders);
+    loadOrders();
+  </script>
+</body>
+</html>
